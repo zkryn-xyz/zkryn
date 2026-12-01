@@ -12,7 +12,11 @@ export default function TokenPage() {
   const chart = chartUrl(BRAND.ca);
   return (
     <div className="wrap pb-10 pt-20">
-      <p className="tag">Token</p>
+      <div className="flex items-center gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/mark-tile.webp?v=50d0f2be" alt={`${BRAND.symbol} token logo`} width={56} height={56} className="h-14 w-14 rounded-[12px] border border-white/15" data-testid="token-logo" />
+        <p className="tag">Token</p>
+      </div>
       <h1 className="h2 mt-4 max-w-[860px]">
         {BRAND.symbol}. <span className="dim">The community token of {BRAND.name} on {CHAIN.name}. Every proof, check and rule works without it.</span>
       </h1>
