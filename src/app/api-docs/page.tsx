@@ -9,7 +9,7 @@ export const metadata = pageMeta({
 
 const ROUTES: { m: string; p: string; d: string }[] = [
   { m: "POST", p: "/api/verify-onchain", d: `Body {"a":[x,y],"b":[[x1,x0],[y1,y0]],"c":[x,y],"signals":[8 decimals]} (Solidity order). Runs ZkrynSealVerifier.verifyProof on ${CHAIN.name} via eth_call (the deployed verifier, or its bytecode under a code override). 20 per minute per network. The body has no amount field; none exists.` },
-  { m: "GET", p: "/api/rules", d: "Every rule and seal from ZkrynGateBook's events, whole history, gaps reported. Empty until deployment." },
+  { m: "GET", p: "/api/rules", d: "Every rule and seal from ZkrynGateBook's events, whole history, gaps reported." },
   { m: "POST", p: "/api/dryrun", d: `createRule as an eth_call (from, asset, threshold, issuerAx, issuerAy, notBefore, notAfter, maxAge, label): the rule number it would get, or the refusal, plus the calldata. Nothing is sent.` },
   { m: "GET", p: "/api/proof", d: "Chain id from the RPC, latest block, contract addresses with code, event counts, circuit file hashes and setup facts, commit." },
   { m: "GET", p: "/api/health", d: "Short liveness answer: chain id and commit." },

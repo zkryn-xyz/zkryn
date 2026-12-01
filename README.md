@@ -11,7 +11,7 @@ This repository is the working code behind https://zkryn.xyz.
 - **The zero-knowledge part is real.** A circom 2 circuit (10,415 constraints) checks an issuer's EdDSA-Poseidon signature over the record and that units ≥ minimum. snarkjs makes the Groth16 proof in the browser; the same proof verifies on Robinhood Chain with the generated Solidity verifier. The units stay in the browser tab: no request carries them.
 - **The data is simulated.** Records are signed by a Test issuer whose key is public (seed `zkryn-test-issuer-v1`), so anyone can sign any number as it. A real issuer, such as a venue that knows positions and keeps its own key, is planned, not built.
 - **The trusted setup is a demo.** Phase 1 is a public Powers of Tau file (PSE perpetual powers of tau, contribution 80); phase 2 has a single contribution made at build time. Whoever made it could forge proofs if they kept the randomness. Single-contributor setup, demo only.
-- **The contracts are written and tested, not deployed yet.** `ZkrynSealVerifier` checks proofs; `ZkrynGateBook` holds group rules and seals (rule, account, record time, nullifier, never an amount). Until deployment the site runs the verifier's bytecode on Robinhood Chain through `eth_call` with a code override, so the on-chain check already works.
+- **The contracts are deployed on Robinhood Chain and verified on Blockscout.** `ZkrynSealVerifier` checks proofs; `ZkrynGateBook` holds group rules and seals (rule, account, record time, nullifier, never an amount). `verify-deployment` matches both addresses to this repository byte for byte (see Contracts). No rule or seal had been written when this snapshot was taken.
 - **What nothing here claims:** a seal says a signed record met a minimum at one time. It says nothing about the position afterwards, it is not financial advice, and nothing promises any value for $ZKRYN.
 
 ## Layout
@@ -58,6 +58,8 @@ npx tsx scripts/make-fixtures.mts
 
 30 Nov 2026 (UTC), Node.js 25.8, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 37 pass / 0 fail (a real proof made and verified in Node, a forged amount and a too-high minimum both fail witness generation, link round trip, binding, verdict rules, reason-bit parity with the contract, relay, rate limits, verify-deployment rules); `npm run build` 25 routes; `forge test` 33 passed (unit and hostile cases, 4 fuzz tests, 3 invariants over real proofs, 2 fork tests on Robinhood Chain: `verifyProof` 237,840 gas, first `submitProof` 489,629 gas). A browser end-to-end run on an anvil fork of Robinhood Chain (chain id 4663) with injected wallets passed 8 of 8 steps (wallet dialog and added network, header width at 360/390/1440, a no-wallet proof whose amount appears in no request, a rule written from one wallet, a proof bound and sealed from another, replay refused before signing, the verification page with every check passing, a forged binding failing) and `verify-deployment` printed MATCH for the fork deployment and MISMATCH for swapped addresses (deploy gas: verifier 479,212, gate book 3,708,372). It needs a local chain and Playwright and is not part of `npm test`.
 
+1 Dec 2026, after the mainnet deployment: `npm run typecheck` exit 0; `npm test` 39 pass / 0 fail (two new checks: the deployed addresses, creation transactions and blocks are consistent, and the FAQ follows the live state); `npm run build` 24 routes (the local deploy page is removed); `verify-deployment` MATCH against Robinhood Chain mainnet; a real fixture proof `true` and two tampered copies `false` on the deployed verifier.
+
 ## Look at the site
 
 ```
@@ -66,24 +68,26 @@ npm run build
 npm start
 ```
 
-Open http://localhost:7120. Everything works with no configuration: press Generate proof on `/prove` (sample account, sample rule), then open the link. Rules and seals stay empty until the contracts are deployed. Optional: `ROBINHOOD_RPC_URL` (an https RPC URL that accepts `eth_call` state overrides and `eth_getLogs`) and `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (32 hex characters); without the second, WalletConnect shows "Not configured".
+Open http://localhost:7120. Everything works with no configuration: press Generate proof on `/prove` (sample account, sample rule), then open the link. Rules and seals are read from the deployed gate book. Optional: `ROBINHOOD_RPC_URL` (an https RPC URL that accepts `eth_call` state overrides and `eth_getLogs`) and `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (32 hex characters); without the second, WalletConnect shows "Not configured".
 
 ## Contracts
 
 | Contract | Address | Explorer |
 |---|---|---|
-| ZkrynSealVerifier | not deployed yet | — |
-| ZkrynGateBook | not deployed yet | — |
+| ZkrynSealVerifier | `0xc329c823cbfc3c0635c58a1f42b44b7ba0b8324f` | [Blockscout](https://robinhoodchain.blockscout.com/address/0xc329c823cbfc3c0635c58a1f42b44b7ba0b8324f?tab=contract) · [creation tx](https://robinhoodchain.blockscout.com/tx/0xa1fe73b766005668c0c0b4f0ad9406bb42a241cadabc1e75a835cdd8aea14ed2) (block 127,317,145) |
+| ZkrynGateBook | `0x4f79935dce721903d46d7a05f9ac9551b5458d43` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x4f79935dce721903d46d7a05f9ac9551b5458d43?tab=contract) · [creation tx](https://robinhoodchain.blockscout.com/tx/0xba28c6d7046e18deecd870b056da17562e709de8230d942e64524195fd26a9bf) (block 127,317,254) |
+
+Both were deployed on 1 Dec 2026 by one wallet; the gate book's constructor argument is the verifier above. Both are verified on Blockscout with solc 0.8.28 (optimizer 200 runs, EVM paris, no metadata hash).
 
 `ZkrynGateBook(verifier)` stores rules (asset, minimum units, issuer key, record window, maximum record age) written by any wallet, which becomes that rule's admin and can only close it or hand it over. `submitProof` verifies the Groth16 proof against the rule, computes the account hash from `msg.sender` itself (so a proof made for one account cannot be recorded by another), refuses a used nullifier and records a seal. `checkSubmit` returns every refusal as a bitmask before anything is sent. There is no owner, no global admin, no fee, no upgrade, and the contract holds no funds.
 
 ## Verify a deployment
 
 ```
-npm run verify-deployment -- --verifier <address> --verifier-tx <creation tx> --book <address> --book-tx <creation tx>
+npm run verify-deployment -- --verifier 0xc329c823cbfc3c0635c58a1f42b44b7ba0b8324f --verifier-tx 0xa1fe73b766005668c0c0b4f0ad9406bb42a241cadabc1e75a835cdd8aea14ed2 --book 0x4f79935dce721903d46d7a05f9ac9551b5458d43 --book-tx 0xba28c6d7046e18deecd870b056da17562e709de8230d942e64524195fd26a9bf
 ```
 
-The script compares the bytecode on Robinhood Chain with the build in this repository (the book's `verifier` immutable filled in, its creation input = creation code + the verifier address) and prints MATCH or the first difference.
+The script compares the bytecode on Robinhood Chain with the build in this repository (the book's `verifier` immutable filled in, its creation input = creation code + the verifier address) and prints MATCH or the first difference. On 1 Dec 2026 it printed MATCH for the addresses above (chain id 4663, both runtimes and both creation inputs identical, `verifier()` on the book = the verifier, `ruleCount()` 0, `sealCount()` 0). A real proof from the test fixtures returned `true` from the deployed `verifyProof` through `eth_call`; the same proof with the minimum changed, or with one proof point changed, returned `false`. Set `VERIFY_RPC_URL` to use another RPC.
 
 ## Add the network to your wallet
 

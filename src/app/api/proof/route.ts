@@ -51,7 +51,7 @@ export async function GET(request: Request) {
       site: BRAND.url,
       chain: { name: CHAIN.name, expectedChainId: CHAIN.id, chainIdFromRpc: chainId, latestBlock: latest, explorer: CHAIN.explorer },
       contracts: {
-        [CONTRACT_NAMES.verifier]: entry(verifierLive(), CONTRACTS.verifier, code[0], CONTRACTS.verifierTx),
+        [CONTRACT_NAMES.verifier]: { ...entry(verifierLive(), CONTRACTS.verifier, code[0], CONTRACTS.verifierTx), deployBlock: verifierLive() ? CONTRACTS.verifierBlock : null },
         [CONTRACT_NAMES.book]: { ...entry(bookLive(), CONTRACTS.book, code[1], CONTRACTS.bookTx), deployBlock: bookLive() ? CONTRACTS.block : null },
       },
       beforeDeployment: verifierLive() ? null : "Proofs are still checked on Robinhood Chain: eth_call runs ZkrynSealVerifier's bytecode from this build under a code override (POST /api/verify-onchain).",

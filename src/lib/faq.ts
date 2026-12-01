@@ -1,3 +1,5 @@
+import { CONTRACTS, bookLive, verifierLive } from "@/config/contracts";
+
 /* Home page questions (also emitted as FAQPage structured data). Plain claims only: each one is true of this build. */
 export const FAQ: { q: string; a: string }[] = [
   {
@@ -26,7 +28,9 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What is on chain today?",
-    a: "The contracts (ZkrynSealVerifier and ZkrynGateBook) are written and tested but not deployed yet. Until they are, every check still runs the verifier's bytecode on Robinhood Chain through an eth_call, and rule writes can be dry run.",
+    a: bookLive() && verifierLive()
+      ? `ZkrynSealVerifier (${CONTRACTS.verifier}) and ZkrynGateBook (${CONTRACTS.book}) are deployed on Robinhood Chain. Every on-chain check calls the deployed verifier, rules are written with createRule, and seals are recorded with submitProof. The addresses and their creation transactions are on the Setup page and at /api/proof.`
+      : "The contracts (ZkrynSealVerifier and ZkrynGateBook) are written and tested but not deployed yet. Until they are, every check still runs the verifier's bytecode on Robinhood Chain through an eth_call, and rule writes can be dry run.",
   },
   {
     q: "Is this financial advice or an exchange?",
