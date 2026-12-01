@@ -1,0 +1,28 @@
+{
+  "circuit": "circuits/zkryn_threshold.circom",
+  "compiler": "circom compiler 2.2.3",
+  "ptau": {
+    "url": "https://pse-trusted-setup-ppot.s3.eu-central-1.amazonaws.com/pot28_0080/ppot_0080_14.ptau",
+    "sha256": "3ca1149e9349b22b0ee0649399cfb787677129b7b1189d1899fc0d615d9583db",
+    "source": "Privacy & Scaling Explorations perpetual powers of tau, contribution 80, prepared for 2^14 constraints"
+  },
+  "setup": "Groth16 phase 2 with a single contribution made on the build machine. Demo only: whoever made it could forge proofs if they kept the randomness.",
+  "files": {
+    "zkryn_threshold.wasm": "c5c32747eec52a20d7f793d4efd2a3d8af56859495d4d80cbe35628ff67705e2",
+    "zkryn_threshold_final.zkey": "edb36b5f2d7864da13a56c0de2f5e0dcb68f673d62f534298dd1be2b5fc52ce5",
+    "verification_key.json": "1e8bcd903c334d3d73e068d60803061fd9c11ceb93949c439d862cef11d2a838",
+    "snarkjs.min.js": "3f61bbd9ac0a10173902eaef65b510fa4e9a2c057f759c7f18a6d0446b20fd06"
+  },
+  "r1cs_sha256": "23fe6cc10b5a298aad04eb2cb54624f9f6c7ad15e65c3608dba18b936c91efcb",
+  "builtAt": "2026-11-30T04:20:22.790Z",
+  "circuitHash": "cd8462118ab5ba57cdf1173a96f57b20cc5095b8e91bb475f121fb3f4007d5f735ffe4ae9d31c7a0b2cc7c5383f558a352b4f8ca342540434f09d9869e17f50e",
+  "contributionHash": "f474477a019a121068c17125ed6cca2d31307d2eb7f20f7a7d9086e48d197b3b2d982f9a5693003c4ecfa596338d3784c38c1f8bbe24d319a951a57e7c809021",
+  "contributor": "Zkryn single contributor (demo only)",
+  "constraints": {
+    "nonLinear": 8715,
+    "linear": 1700,
+    "publicInputs": 6,
+    "privateInputs": 5,
+    "outputs": 2
+  }
+}
