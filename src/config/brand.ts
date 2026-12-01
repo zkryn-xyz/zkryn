@@ -21,8 +21,8 @@ const SLUG = "zkryn";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "ZKRYN";
 const DOMAIN = "zkryn.xyz";
-/** X account of the project. The order gave only https://x.com/ (no handle yet): empty hides every X link and meta tag. */
-const X_HANDLE: string = "";
+/** X account of the project (https://x.com/zkryn_xyz). Empty would hide every X link and meta tag. */
+const X_HANDLE: string = "zkryn_xyz";
 
 export const BRAND = {
   name: NAME,
@@ -42,8 +42,8 @@ export const BRAND = {
   x: `https://x.com/${X_HANDLE}`,
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
-  // Public source repository: none yet, so the link stays hidden.
-  github: "https://github.com/",
+  // Public source repository.
+  github: "https://github.com/zkryn-xyz/zkryn",
   ca: CA,
 } as const;
 
