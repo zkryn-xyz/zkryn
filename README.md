@@ -110,7 +110,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$ZKRYN is the community token of Zkryn on Robinhood Chain. Contract address: announced on https://zkryn.xyz/token at launch. It has no promised value. Token features are a concept and not built; nothing on the site needs the token.
+$ZKRYN is the Zkryn token on Robinhood Chain. Contract address: announced on https://zkryn.xyz/token at launch. It has no promised value. Token features are a concept and not built; nothing on the site needs the token.
 
 ## Deploy your own
 

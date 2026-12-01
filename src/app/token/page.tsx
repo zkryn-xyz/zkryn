@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   path: "/token",
   title: `${BRAND.symbol} | Zkryn`,
-  description: `${BRAND.symbol} is the community token of ${BRAND.name} on ${CHAIN.name}. Nothing on the site needs it; token features are Concept until built.`,
+  description: `${BRAND.symbol} is the ${BRAND.name} token on ${CHAIN.name}. Nothing on the site needs it; token features are Concept until built.`,
 });
 
 export default function TokenPage() {
@@ -18,7 +18,7 @@ export default function TokenPage() {
         <p className="tag">Token</p>
       </div>
       <h1 className="h2 mt-4 max-w-[860px]">
-        {BRAND.symbol}. <span className="dim">The community token of {BRAND.name} on {CHAIN.name}. Every proof, check and rule works without it.</span>
+        {BRAND.symbol}. <span className="dim">The project token of {BRAND.name} on {CHAIN.name}. Every proof, check and rule works without it.</span>
       </h1>
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <div className="panel grid content-start gap-4 p-6">
@@ -60,7 +60,7 @@ export default function TokenPage() {
             <li>· a hosted issuer service for venues that want to sign positions</li>
             <li>· alerts when a seal for a rule passes its maximum age</li>
           </ul>
-          <p className="text-[13px] text-faint">No returns, no promises about price. A community token can lose all its value. Not financial advice.</p>
+          <p className="text-[13px] text-faint">No returns, no promises about price. A project token can lose all its value. Not financial advice.</p>
         </div>
       </div>
     </div>
