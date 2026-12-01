@@ -43,7 +43,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <CaBox compact testid="ca-pill" className="hidden max-w-[220px] min-[1180px]:flex" />
+            <CaBox compact testid="ca-pill" className="hidden max-w-[280px] min-[1180px]:flex" />
             <NavWallet label="Connect wallet" className="zk-navconnect" />
           </div>
           <button type="button" className="zk-burger" aria-label={open ? "Close the menu" : "Open the menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)} data-testid="menu-open">

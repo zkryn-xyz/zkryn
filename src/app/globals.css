@@ -924,10 +924,12 @@ button {
     white-space: nowrap;
     min-width: 0;
   }
+  /* The generic ".ca button" rule fixes 28px squares for icon buttons; the labelled Copy/TBA button sizes to its content. */
   .ca .copy {
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    width: auto;
     height: 28px;
     padding: 0 10px;
     border-radius: 999px;
@@ -939,9 +941,11 @@ button {
     opacity: 0.6;
     cursor: default;
   }
+  /* 20px keeps the single-line pill round and stops a wrapped (two- or three-line) box from looking like a squashed oval. */
   .ca.full {
     height: auto;
     min-height: 40px;
+    border-radius: 20px;
     flex-wrap: wrap;
     padding: 6px 6px 6px 14px;
   }
