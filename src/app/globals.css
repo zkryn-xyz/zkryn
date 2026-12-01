@@ -357,9 +357,10 @@ button {
   .hair {
     border-top: 1px solid var(--line);
   }
+  /* Label keeps its own width (at most half the row) and the value wraps in the rest, so the two never overlap at 360px. */
   .kv {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: fit-content(50%) minmax(0, 1fr);
     gap: 12px;
     padding: 10px 0;
     border-top: 1px solid var(--line);
@@ -367,6 +368,8 @@ button {
   }
   .kv > :first-child {
     color: var(--muted);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .kv > :last-child {
     text-align: right;
@@ -428,6 +431,11 @@ button {
     gap: 12px;
     padding: 14px 0;
     border-top: 1px solid var(--line);
+  }
+  /* Long details (addresses, hashes) wrap instead of widening the page at 360px. */
+  .check > :last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .check-ico {
     width: 28px;
